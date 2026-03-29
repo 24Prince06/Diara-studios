@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 20% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 20%;
+
+    --primary: 0 70% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 96%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 220 14% 95%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 0 70% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 0 70% 60%;
+
+    --radius: 0.5rem;
+
+    --header-bg: 220 25% 14%;
+    --header-foreground: 0 0% 98%;
+
+    --banner-bg: 220 20% 22%;
+    --banner-foreground: 0 0% 98%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 20% 20%;
+    --sidebar-primary: 0 70% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 70% 96%;
+    --sidebar-accent-foreground: 0 70% 50%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 0 70% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-16 md:py-24 px-4 md:px-8;
+  }
+  .container-wide {
+    @apply max-w-7xl mx-auto;
+  }
+  .page-banner {
+    @apply bg-[hsl(var(--banner-bg))] text-[hsl(var(--banner-foreground))] py-16 md:py-20 text-center;
+  }
+  .cta-button {
+    @apply px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold text-base hover:opacity-90 transition-opacity;
+  }
+  .cta-button-outline {
+    @apply px-8 py-4 rounded-lg border-2 border-primary text-primary font-semibold text-base hover:bg-primary hover:text-primary-foreground transition-all;
+  }
+  .sidebar-link {
+    @apply block px-4 py-2.5 text-sm text-muted-foreground hover:text-primary hover:bg-primary/5 transition-all rounded-md;
+  }
+  .sidebar-link-active {
+    @apply block px-4 py-2.5 text-sm text-primary font-semibold bg-primary/10 rounded-md;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
